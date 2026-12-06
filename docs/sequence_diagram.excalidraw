@@ -1,0 +1,185 @@
+{
+  "type": "excalidraw",
+  "version": 2,
+  "source": "revenue-deal-prep-agent",
+  "elements": [
+    {
+      "id": "8029b444-55f0-4822-8ece-1002a39a581e",
+      "type": "rectangle",
+      "x": 25,
+      "y": 84,
+      "width": 160,
+      "height": 42,
+      "strokeColor": "#4338ca",
+      "backgroundColor": "#eef2ff",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      },
+      "opacity": 100
+    },
+    {
+      "id": "ab89f48f-5a4a-4d1b-9308-40348cd83d92",
+      "type": "text",
+      "x": 37,
+      "y": 96,
+      "width": 136,
+      "height": 18,
+      "text": "AE / SE UI\n",
+      "fontSize": 14,
+      "fontFamily": 1,
+      "strokeColor": "#0f172a"
+    },
+    {
+      "id": "1d52ac19-2315-4a74-8b11-53fdc2d554c9",
+      "type": "rectangle",
+      "x": 245,
+      "y": 84,
+      "width": 160,
+      "height": 42,
+      "strokeColor": "#334155",
+      "backgroundColor": "#f8fafc",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      },
+      "opacity": 100
+    },
+    {
+      "id": "157de1dc-9894-422f-ae2a-17766b7c6f47",
+      "type": "text",
+      "x": 257,
+      "y": 96,
+      "width": 136,
+      "height": 18,
+      "text": "Orchestrator\n",
+      "fontSize": 14,
+      "fontFamily": 1,
+      "strokeColor": "#0f172a"
+    },
+    {
+      "id": "b188c2a8-49c3-4315-9a36-6f15b93658c9",
+      "type": "rectangle",
+      "x": 495,
+      "y": 84,
+      "width": 160,
+      "height": 42,
+      "strokeColor": "#047857",
+      "backgroundColor": "#ecfdf5",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      },
+      "opacity": 100
+    },
+    {
+      "id": "8d35effd-b0ee-4038-a60a-11cc50dd2f60",
+      "type": "text",
+      "x": 507,
+      "y": 96,
+      "width": 136,
+      "height": 18,
+      "text": "3x FastMCP\n",
+      "fontSize": 14,
+      "fontFamily": 1,
+      "strokeColor": "#0f172a"
+    },
+    {
+      "id": "668ffed8-7bc2-44e1-b75a-c5b7b8533f83",
+      "type": "rectangle",
+      "x": 750,
+      "y": 84,
+      "width": 160,
+      "height": 42,
+      "strokeColor": "#a16207",
+      "backgroundColor": "#fefce8",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      },
+      "opacity": 100
+    },
+    {
+      "id": "cb66e2f8-8fc5-4933-bdac-72f3ec37c5cd",
+      "type": "text",
+      "x": 762,
+      "y": 96,
+      "width": 136,
+      "height": 18,
+      "text": "AWS Bedrock\n",
+      "fontSize": 14,
+      "fontFamily": 1,
+      "strokeColor": "#0f172a"
+    },
+    {
+      "id": "7f680198-54e5-4a24-9692-784445791b4e",
+      "type": "rectangle",
+      "x": 975,
+      "y": 84,
+      "width": 160,
+      "height": 42,
+      "strokeColor": "#be185d",
+      "backgroundColor": "#fdf2f8",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      },
+      "opacity": 100
+    },
+    {
+      "id": "6b99ddbf-a9ab-44ef-b4c3-c5e07eb77939",
+      "type": "text",
+      "x": 987,
+      "y": 96,
+      "width": 136,
+      "height": 18,
+      "text": "Citation Verifier\n",
+      "fontSize": 14,
+      "fontFamily": 1,
+      "strokeColor": "#0f172a"
+    },
+    {
+      "id": "3b3ab8fa-cb19-4e8d-b6b6-8b296b8b1b9a",
+      "type": "rectangle",
+      "x": 1175,
+      "y": 84,
+      "width": 160,
+      "height": 42,
+      "strokeColor": "#047857",
+      "backgroundColor": "#ecfdf5",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      },
+      "opacity": 100
+    },
+    {
+      "id": "acca985b-4b24-4d08-a0f0-5f3e1c49c8d1",
+      "type": "text",
+      "x": 1187,
+      "y": 96,
+      "width": 136,
+      "height": 18,
+      "text": "CRM Ledger DB\n",
+      "fontSize": 14,
+      "fontFamily": 1,
+      "strokeColor": "#0f172a"
+    }
+  ],
+  "appState": {
+    "viewBackgroundColor": "#FCFBF8",
+    "gridSize": 24
+  }
+}

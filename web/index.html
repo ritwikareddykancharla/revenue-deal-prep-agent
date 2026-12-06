@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Revenue &amp; Deal-Prep Agent — Multi-MCP CRM, Transcripts &amp; Billing Workbench</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --surface-warm: #faf9f6;
+      --border: #e2e6ee;
+      --border-strong: #cbd3e1;
+      --ink: #0f172a;
+      --ink-muted: #475569;
+      --ink-subtle: #64748b;
+      --indigo: #4338ca;
+      --indigo-soft: #eef2ff;
+      --indigo-hover: #3730a3;
+      --emerald: #047857;
+      --emerald-soft: #ecfdf5;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --rose: #be123c;
+      --rose-soft: #fff1f2;
+      --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: -0.01em;
+    }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      background: var(--indigo);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+    .nav-links a {
+      color: var(--ink-muted);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .nav-links a:hover { color: var(--indigo); }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border: 1px solid #a7f3d0;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 28px 24px 64px;
+    }
+
+    /* Hero & Overview */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px 30px;
+      margin-bottom: 24px;
+    }
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--indigo);
+      margin-bottom: 8px;
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: 28px;
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+    .hook {
+      font-size: 16px;
+      color: #1e293b;
+      max-width: 880px;
+      margin: 0 0 22px;
+    }
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    @media (max-width: 960px) {
+      .overview-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 600px) {
+      .overview-grid { grid-template-columns: 1fr; }
+    }
+    .overview-card {
+      background: var(--surface-warm);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+    }
+    .overview-card h3 {
+      margin: 0 0 6px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .overview-card p {
+      margin: 0;
+      font-size: 12.8px;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+
+    /* Live Benchmark KPI Bar */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    @media (max-width: 900px) {
+      .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+    }
+    .kpi-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-subtle);
+      margin-bottom: 6px;
+    }
+    .kpi-value {
+      font-family: var(--mono);
+      font-size: 23px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+    .kpi-accent { color: var(--indigo); }
+    .kpi-green { color: var(--emerald); }
+
+    /* Workbench layout */
+    .workbench-grid {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 20px;
+      align-items: start;
+      margin-bottom: 28px;
+    }
+    @media (max-width: 1024px) {
+      .workbench-grid { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .panel-header {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-warm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .panel-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      margin: 0;
+    }
+    .panel-body {
+      padding: 18px;
+    }
+
+    label.field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+    select, input[type="text"] {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      font-family: var(--sans);
+      font-size: 13.5px;
+      color: var(--ink);
+      background: var(--surface);
+    }
+    .control-group { margin-bottom: 16px; }
+
+    .mode-pills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .mode-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink-muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 6px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .mode-btn.active {
+      background: var(--indigo-soft);
+      border-color: var(--indigo);
+      color: var(--indigo);
+    }
+
+    .checkbox-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+    .checkbox-row label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: var(--indigo);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-primary:hover { background: var(--indigo-hover); }
+    .btn-primary:disabled { opacity: 0.6; cursor: wait; }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      padding: 7px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-secondary:hover {
+      border-color: var(--indigo);
+      color: var(--indigo);
+    }
+
+    .btn-emerald {
+      background: var(--emerald);
+      color: #ffffff;
+      border: none;
+      border-radius: 7px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-emerald:hover { background: #065f46; }
+
+    .account-meta-box {
+      background: var(--surface-warm);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 12.5px;
+      margin-bottom: 16px;
+    }
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 3px 0;
+      border-bottom: 1px dashed #e5e7eb;
+    }
+    .meta-row:last-child { border-bottom: none; }
+    .meta-k { color: var(--ink-subtle); }
+    .meta-v { font-family: var(--mono); font-weight: 500; color: var(--ink); }
+
+    /* Timings & Risk Badges */
+    .timing-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 720px) {
+      .timing-strip { grid-template-columns: 1fr; }
+    }
+    .timing-box {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      background: var(--surface-warm);
+    }
+    .timing-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .timing-sub {
+      font-size: 11.5px;
+      color: var(--ink-subtle);
+      margin-top: 4px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+    .badge-high { background: var(--rose-soft); color: var(--rose); border-color: #fecdd3; }
+    .badge-medium { background: var(--amber-soft); color: var(--amber); border-color: #fde68a; }
+    .badge-low { background: var(--emerald-soft); color: var(--emerald); border-color: #a7f3d0; }
+    .badge-indigo { background: var(--indigo-soft); color: var(--indigo); border-color: #c7d2fe; }
+    .badge-verified { background: var(--emerald-soft); color: var(--emerald); border-color: #a7f3d0; }
+    .badge-unverified { background: var(--rose-soft); color: var(--rose); border-color: #fecdd3; }
+
+    .degraded-banner {
+      background: var(--amber-soft);
+      border: 1px solid #fcd34d;
+      color: #92400e;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 13px;
+      margin-bottom: 16px;
+    }
+
+    .section-heading {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-subtle);
+      margin: 20px 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .exec-summary {
+      background: var(--indigo-soft);
+      border-left: 3px solid var(--indigo);
+      padding: 12px 15px;
+      border-radius: 0 8px 8px 0;
+      font-size: 14px;
+      color: var(--ink);
+      margin-bottom: 16px;
+    }
+
+    .evidence-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      background: var(--surface);
+      transition: border-color 0.15s;
+    }
+    .evidence-card:hover { border-color: var(--indigo); }
+    .evidence-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+    }
+    .evidence-title { font-size: 13.5px; font-weight: 600; color: var(--ink); }
+    .evidence-detail { font-size: 13px; color: var(--ink-muted); margin: 4px 0 8px; }
+    .cite-btn {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      background: var(--indigo-soft);
+      color: var(--indigo);
+      border: 1px solid #c7d2fe;
+      border-radius: 5px;
+      padding: 2px 8px;
+      cursor: pointer;
+    }
+    .cite-btn:hover { background: #e0e7ff; }
+    .excerpt-box {
+      display: none;
+      margin-top: 8px;
+      padding: 9px 11px;
+      background: var(--surface-warm);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-family: var(--mono);
+      font-size: 11.8px;
+      color: #334155;
+      white-space: pre-wrap;
+    }
+    .excerpt-box.open { display: block; }
+
+    /* Action & Sync Receipt */
+    .action-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      background: var(--surface-warm);
+    }
+    .action-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .sync-receipt {
+      margin-top: 10px;
+      padding: 10px 12px;
+      background: var(--surface);
+      border: 1px solid #a7f3d0;
+      border-radius: 7px;
+      font-family: var(--mono);
+      font-size: 11.8px;
+    }
+    .attempt-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 3px 0;
+      border-bottom: 1px dashed #e2e8f0;
+    }
+    .attempt-row:last-child { border-bottom: none; }
+
+    /* Tabs */
+    .tab-bar {
+      display: flex;
+      gap: 6px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+    .tab-btn {
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      color: var(--ink-muted);
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      color: var(--indigo);
+      border-bottom-color: var(--indigo);
+    }
+
+    pre.code-block {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 14px;
+      border-radius: 8px;
+      font-family: var(--mono);
+      font-size: 12px;
+      overflow-x: auto;
+      margin: 0;
+      max-height: 280px;
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      text-align: left;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-subtle);
+      background: var(--surface-warm);
+    }
+    td.mono { font-family: var(--mono); font-size: 12px; }
+
+    .diagram-frame {
+      background: #fcfbf8;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      overflow-x: auto;
+    }
+    .diagram-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .section-gap { margin-top: 26px; }
+    .footnote {
+      font-size: 12px;
+      color: var(--ink-subtle);
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>revenue-deal-prep-agent</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#workbench">Workbench</a>
+        <a href="#benchmark">25-Account Benchmark</a>
+        <a href="#architecture">Architecture</a>
+        <a href="https://github.com/ritwikareddykancharla/revenue-deal-prep-agent" target="_blank" rel="noopener">GitHub Repo</a>
+        <span class="status-pill" id="health-pill">connecting...</span>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">Multi-System Revenue Operations · Parallel FastMCP + AWS Bedrock</div>
+      <h1>Revenue &amp; Deal-Prep Agent</h1>
+      <p class="hook">
+        Preparing for a complex enterprise customer call usually means digging through three separate tools: CRM notes, past call transcripts, and live API/billing usage logs—then manually piecing together what is actually blocked.
+      </p>
+
+      <div class="overview-grid">
+        <div class="overview-card">
+          <h3>Parallel MCP connectors</h3>
+          <p>Queries CRM opportunities, discovery call transcripts, and billing/API error logs concurrently across three isolated FastMCP servers with per-connector timeout handling and graceful partial degradation.</p>
+        </div>
+        <div class="overview-card">
+          <h3>Cited synthesis brief</h3>
+          <p>Synthesizes renewal risk, technical blockers, billing anomalies, and next actions with Claude Haiku 4.5 on AWS Bedrock, then runs a deterministic citation verifier on every <code>[MM:SS]</code>, <code>INV</code>, and <code>LOG</code> reference.</p>
+        </div>
+        <div class="overview-card">
+          <h3>Safe, idempotent CRM write-back</h3>
+          <p>Writes follow-up tasks to CRM guarded by a deterministic SHA-256 <code>idempotency_key</code> and <code>ON CONFLICT DO NOTHING</code>, turning webhook retries into <code>already_synced</code> no-ops with zero duplicate rows.</p>
+        </div>
+        <div class="overview-card">
+          <h3>Reusable org pattern</h3>
+          <p>Separates read-only discovery connectors from guarded CRM writes, exports directly to Slack Block-Kit or Markdown, and ships with a live 25-account AWS Bedrock benchmark and offline pytest suite.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Measured KPI Strip -->
+    <section class="kpi-strip" id="kpi-strip">
+      <div class="kpi-card">
+        <div class="kpi-label">Cross-Source Blocker Recall</div>
+        <div class="kpi-value kpi-accent" id="kpi-recall">100.0%</div>
+        <div class="kpi-sub" id="kpi-recall-sub">Up from 1.9% CRM-only (+98.1 pp, 53/53)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Citation Link Verification Rate</div>
+        <div class="kpi-value kpi-green" id="kpi-citations">100.0%</div>
+        <div class="kpi-sub" id="kpi-citations-sub">142/142 refs verified against fetched records</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Parallel vs Sequential MCP Fetch p95</div>
+        <div class="kpi-value" id="kpi-latency">250 ms</div>
+        <div class="kpi-sub" id="kpi-latency-sub">vs 585 ms sequential (2.34x faster fetch)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Duplicate CRM Writes (20%+ Retries)</div>
+        <div class="kpi-value kpi-green" id="kpi-dupes">0</div>
+        <div class="kpi-sub" id="kpi-dupes-sub">29 simulated retries blocked as already_synced</div>
+      </div>
+    </section>
+
+    <!-- Interactive Workbench -->
+    <section id="workbench" class="workbench-grid">
+      <aside class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">Account &amp; Connector Controls</h2>
+        </div>
+        <div class="panel-body">
+          <div class="control-group">
+            <label class="field-label" for="account-select">Enterprise Account (25 loaded)</label>
+            <select id="account-select"></select>
+          </div>
+
+          <div class="account-meta-box" id="account-meta">
+            Loading account metadata...
+          </div>
+
+          <div class="control-group">
+            <label class="field-label">Orchestration Mode</label>
+            <div class="mode-pills">
+              <button class="mode-btn active" data-mode="parallel">Parallel MCP</button>
+              <button class="mode-btn" data-mode="sequential">Sequential</button>
+              <button class="mode-btn" data-mode="crm_only">CRM Only</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label class="field-label">Fault Injection (Partial Timeout Degradation)</label>
+            <div class="checkbox-row">
+              <label><input type="checkbox" id="sim-timeout-transcripts" /> Timeout <code>transcripts_mcp</code></label>
+              <label><input type="checkbox" id="sim-timeout-billing" /> Timeout <code>billing_mcp</code></label>
+            </div>
+          </div>
+
+          <button class="btn-primary" id="run-brief-btn">Generate Cited Deal Brief</button>
+
+          <div class="section-heading" style="margin-top:22px;">
+            <span>Open CRM Tasks</span>
+            <span class="badge badge-indigo" id="open-tasks-count">0</span>
+          </div>
+          <div id="open-tasks-list" style="font-size:12.5px; color:var(--ink-muted);">
+            Select an account to view open CRM tasks.
+          </div>
+        </div>
+      </aside>
+
+      <div class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title" id="brief-header-title">Cited Deal Brief</h2>
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;" id="brief-header-badges"></div>
+        </div>
+        <div class="panel-body" id="brief-output">
+          <p style="color:var(--ink-muted); margin:0;">Select an enterprise account and click <strong>Generate Cited Deal Brief</strong> to run the 3-connector MCP fetch.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 25-Account Live AWS Bedrock Benchmark -->
+    <section id="benchmark" class="panel section-gap">
+      <div class="panel-header">
+        <h2 class="panel-title">Live 25-Account AWS Bedrock Benchmark</h2>
+        <span class="badge badge-indigo" id="benchmark-badge">Claude Haiku 4.5 · us-west-2</span>
+      </div>
+      <div class="panel-body">
+        <div style="overflow-x:auto;">
+          <table id="benchmark-summary-table">
+            <thead>
+              <tr>
+                <th>Evaluation Metric</th>
+                <th>CRM-Only Baseline</th>
+                <th>3-Connector Parallel MCP</th>
+                <th>Measured Delta</th>
+              </tr>
+            </thead>
+            <tbody id="benchmark-summary-body">
+              <tr><td colspan="4" style="color:var(--ink-muted);">Loading live benchmark results...</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="footnote" id="benchmark-footnote">
+          Evaluated live on AWS Bedrock with Claude Haiku 4.5 across 25 multi-source enterprise accounts. Raw traces and aggregates are stored in <code>benchmarks/live_bedrock_25accounts.jsonl</code> and <code>benchmarks/results.json</code>.
+        </p>
+      </div>
+    </section>
+
+    <!-- 2-Tab Excalidraw Diagrams -->
+    <section id="architecture" class="panel section-gap">
+      <div class="panel-header">
+        <h2 class="panel-title">System Architecture &amp; Execution Sequence</h2>
+        <div style="display:flex; gap:8px;">
+          <a class="btn-secondary" style="text-decoration:none;" href="/architecture.excalidraw" download>architecture.excalidraw</a>
+          <a class="btn-secondary" style="text-decoration:none;" href="/sequence_diagram.excalidraw" download>sequence_diagram.excalidraw</a>
+        </div>
+      </div>
+      <div class="panel-body">
+        <div class="tab-bar">
+          <button class="tab-btn active" data-diagram="arch">System &amp; Connector Architecture</button>
+          <button class="tab-btn" data-diagram="seq">Parallel Fetch &amp; Idempotent Sync Sequence</button>
+        </div>
+        <div class="diagram-frame">
+          <img id="diagram-img" src="/architecture.svg" alt="Revenue Deal-Prep Agent System Architecture" />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const state = {
+      accounts: [],
+      fetchMode: "parallel",
+      currentBrief: null,
+      rawSources: null,
+      slackTab: "markdown"
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function esc(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    async function loadHealth() {
+      try {
+        const res = await fetch("/api/health");
+        const data = await res.json();
+        const rl = data.rate_limiter_enabled ? " · rate-limit on" : "";
+        $("health-pill").textContent = `${data.status.toUpperCase()} · ${data.accounts_loaded} accounts${rl}`;
+      } catch {
+        $("health-pill").textContent = "API offline";
+      }
+    }
+
+    async function loadBenchmark() {
+      try {
+        const res = await fetch("/api/benchmark");
+        if (!res.ok) return;
+        const data = await res.json();
+        const m = data.metrics;
+        const retry = data.crm_idempotency_stress_test || {};
+
+        $("kpi-recall").textContent = `${m.blocker_recall_parallel_mcp_pct}%`;
+        $("kpi-recall-sub").textContent = `Up from ${m.blocker_recall_crm_only_pct}% CRM-only (+${m.blocker_recall_delta_pp} pp, ${m.blocker_hits_parallel_mcp})`;
+
+        $("kpi-citations").textContent = `${m.citation_verification_rate_pct}%`;
+        $("kpi-citations-sub").textContent = `${m.citations_verified} refs verified against fetched records`;
+
+        $("kpi-latency").textContent = `${Math.round(m.parallel_fetch_p95_ms)} ms`;
+        $("kpi-latency-sub").textContent = `vs ${Math.round(m.sequential_fetch_p95_ms)} ms sequential (${m.fetch_speedup_ratio}x faster fetch, e2e p95 ${Math.round(m.parallel_e2e_p95_ms)} ms)`;
+
+        $("kpi-dupes").textContent = String(m.duplicate_crm_writes_under_retries);
+        $("kpi-dupes-sub").textContent = `${retry.simulated_webhook_retries || 0} simulated retries blocked as already_synced`;
+
+        $("benchmark-badge").textContent = `${data.model_display} · ${data.accounts_evaluated} live accounts · $${m.total_live_bedrock_spend_usd.toFixed(4)} total`;
+
+        const rows = [
+          ["Cross-Source Blocker Recall", `${m.blocker_recall_crm_only_pct}% (${m.blocker_hits_crm_only})`, `<strong>${m.blocker_recall_parallel_mcp_pct}% (${m.blocker_hits_parallel_mcp})</strong>`, `+${m.blocker_recall_delta_pp} pp`],
+          ["Billing & API Anomaly Recall", `${m.billing_anomaly_recall_crm_only_pct}%`, `<strong>${m.billing_anomaly_recall_parallel_mcp_pct}%</strong>`, `+${(m.billing_anomaly_recall_parallel_mcp_pct - m.billing_anomaly_recall_crm_only_pct).toFixed(1)} pp`],
+          ["Renewal Risk Classification Accuracy", `${m.renewal_risk_accuracy_crm_only_pct}%`, `<strong>${m.renewal_risk_accuracy_parallel_mcp_pct}%</strong>`, `+${(m.renewal_risk_accuracy_parallel_mcp_pct - m.renewal_risk_accuracy_crm_only_pct).toFixed(1)} pp`],
+          ["Citation Evidence-Link Verification", "CRM-only refs", `<strong>${m.citation_verification_rate_pct}% (${m.citations_verified})</strong>`, "Deterministic check"],
+          ["MCP Connector Fetch Latency (p95)", `${Math.round(m.sequential_fetch_p95_ms)} ms (sequential)`, `<strong>${Math.round(m.parallel_fetch_p95_ms)} ms (parallel)</strong>`, `${m.fetch_speedup_ratio}x speedup`],
+          ["End-to-End Brief Generation (p95)", `${Math.round(m.sequential_e2e_p95_ms)} ms (sequential)`, `<strong>${Math.round(m.parallel_e2e_p95_ms)} ms (parallel)</strong>`, `-${Math.round(m.e2e_p95_saved_ms)} ms saved`],
+          ["Duplicate CRM Writes (20% Retry Storm)", "Unprotected retry risk", `<strong>${m.duplicate_crm_writes_under_retries} duplicates</strong>`, `${retry.simulated_webhook_retries || 0} retries absorbed`],
+          ["Avg Cost per Brief (Live Bedrock)", "—", `<strong>$${m.avg_cost_per_brief_usd.toFixed(5)}</strong>`, `Total spend: $${m.total_live_bedrock_spend_usd.toFixed(4)}`]
+        ];
+        $("benchmark-summary-body").innerHTML = rows.map(
+          (r) => `<tr><td>${r[0]}</td><td class="mono">${r[1]}</td><td class="mono">${r[2]}</td><td class="mono" style="color:var(--emerald);font-weight:600;">${r[3]}</td></tr>`
+        ).join("");
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    async function loadAccounts() {
+      const res = await fetch("/api/accounts");
+      const data = await res.json();
+      state.accounts = data.accounts || [];
+      const sel = $("account-select");
+      sel.innerHTML = state.accounts.map(
+        (a) => `<option value="${esc(a.account_id)}">${esc(a.account_id)} · ${esc(a.account_name)} ($${(a.annual_recurring_usd/1000).toFixed(0)}k)</option>`
+      ).join("");
+      if (state.accounts.length > 0) {
+        renderAccountMeta(state.accounts[0].account_id);
+        await loadOpenTasks(state.accounts[0].account_id);
+        await runBrief();
+      }
+    }
+
+    function renderAccountMeta(accountId) {
+      const acc = state.accounts.find((a) => a.account_id === accountId);
+      if (!acc) return;
+      $("account-meta").innerHTML = `
+        <div class="meta-row"><span class="meta-k">Industry</span><span class="meta-v">${esc(acc.industry)}</span></div>
+        <div class="meta-row"><span class="meta-k">ARR / Renewal</span><span class="meta-v">$${acc.annual_recurring_usd.toLocaleString()} · ${esc(acc.renewal_date)}</span></div>
+        <div class="meta-row"><span class="meta-k">Stage</span><span class="meta-v">${esc(acc.stage)}</span></div>
+        <div class="meta-row"><span class="meta-k">Seat Usage</span><span class="meta-v">${acc.active_seats}/${acc.contracted_seats} (${acc.seat_utilization_pct}%)</span></div>
+        <div class="meta-row"><span class="meta-k">AE / SE</span><span class="meta-v">${esc(acc.ae_owner)} / ${esc(acc.se_owner)}</span></div>
+      `;
+    }
+
+    async function loadOpenTasks(accountId) {
+      const res = await fetch(`/api/tasks/${encodeURIComponent(accountId)}`);
+      const data = await res.json();
+      $("open-tasks-count").textContent = String(data.count || 0);
+      if (!data.tasks || data.tasks.length === 0) {
+        $("open-tasks-list").innerHTML = `<div style="color:var(--ink-subtle);">No open CRM tasks synced yet.</div>`;
+        return;
+      }
+      $("open-tasks-list").innerHTML = data.tasks.map((t) => `
+        <div style="border:1px solid var(--border);border-radius:7px;padding:8px 10px;margin-bottom:8px;background:var(--surface-warm);">
+          <div style="font-weight:600;color:var(--ink);font-size:12.5px;">${esc(t.action_title)}</div>
+          <div style="font-family:var(--mono);font-size:11px;color:var(--ink-subtle);margin-top:3px;">
+            ${esc(t.task_id)} · ${esc(t.owner)} · due ${esc(t.due_date)}
+          </div>
+          <div style="font-family:var(--mono);font-size:10.5px;color:var(--indigo);margin-top:2px;">
+            key: ${esc(t.idempotency_key)}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    async function runBrief() {
+      const accountId = $("account-select").value;
+      if (!accountId) return;
+      const btn = $("run-brief-btn");
+      btn.disabled = true;
+      btn.textContent = "Fetching MCP connectors...";
+
+      const simTimeouts = [];
+      if ($("sim-timeout-transcripts").checked) simTimeouts.push("transcripts_mcp");
+      if ($("sim-timeout-billing").checked) simTimeouts.push("billing_mcp");
+
+      try {
+        const [briefRes, rawRes] = await Promise.all([
+          fetch("/api/brief", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              account_id: accountId,
+              fetch_mode: state.fetchMode,
+              timeout_sec: simTimeouts.length ? 0.12 : 1.5,
+              simulate_timeout_connectors: simTimeouts
+            })
+          }),
+          fetch(`/api/accounts/${encodeURIComponent(accountId)}/raw`)
+        ]);
+        const brief = await briefRes.json();
+        const raw = rawRes.ok ? await rawRes.json() : null;
+        if (!briefRes.ok) {
+          $("brief-output").innerHTML = `<div class="degraded-banner">Error: ${esc(brief.detail || brief.error)}</div>`;
+          return;
+        }
+        state.currentBrief = brief;
+        state.rawSources = raw;
+        renderBrief(brief);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Generate Cited Deal Brief";
+      }
+    }
+
+    function renderBrief(b) {
+      $("brief-header-title").textContent = `${b.account_name} (${b.account_id})`;
+      const riskCls = `badge-${b.renewal_risk_level}`;
+      const cv = b.citation_verification;
+      $("brief-header-badges").innerHTML = `
+        <span class="badge ${riskCls}">${b.renewal_risk_level.toUpperCase()} RISK</span>
+        <span class="badge ${cv.unverified_citations === 0 ? "badge-verified" : "badge-unverified"}">
+          Citations ${cv.verified_citations}/${cv.total_citations} (${cv.verification_rate_pct}%)
+        </span>
+        <span class="badge badge-indigo">Fetch: ${b.fetch_mode} · ${Math.round(b.fetch_latency_ms)} ms</span>
+      `;
+
+      const timingsHtml = b.connector_timings.map((t) => {
+        const badgeCls = t.status === "ok" ? "badge-verified" : "badge-unverified";
+        return `
+          <div class="timing-box">
+            <div class="timing-top">
+              <span>${esc(t.connector)}</span>
+              <span class="badge ${badgeCls}">${esc(t.status)} · ${Math.round(t.latency_ms)}ms</span>
+            </div>
+            <div class="timing-sub">${t.error ? esc(t.error) : `${t.records_fetched} records fetched`}</div>
+          </div>
+        `;
+      }).join("");
+
+      const degradedHtml = b.degraded_connectors && b.degraded_connectors.length
+        ? `<div class="degraded-banner"><strong>Graceful degradation active:</strong> ${esc(b.degraded_connectors.join(", "))} timed out. Brief synthesized from remaining healthy connectors without dropping the request.</div>`
+        : "";
+
+      const blockersHtml = (b.technical_blockers || []).map((blk, i) => `
+        <div class="evidence-card">
+          <div class="evidence-head">
+            <span class="evidence-title">${esc(blk.title)}</span>
+            <div style="display:flex;gap:6px;align-items:center;">
+              <span class="badge badge-${blk.severity}">${esc(blk.severity)}</span>
+              <button class="cite-btn" onclick="toggleExcerpt('blk-ex-${i}')">${esc(blk.evidence_ref)} ▾</button>
+              <span class="badge ${blk.verified ? "badge-verified" : "badge-unverified"}">${blk.verified ? "verified" : "unverified"}</span>
+            </div>
+          </div>
+          <div class="evidence-detail">${esc(blk.detail)}</div>
+          <div class="excerpt-box" id="blk-ex-${i}">${esc(blk.evidence_excerpt || "Citation not found in fetched connector payloads.")}</div>
+        </div>
+      `).join("") || `<div style="font-size:13px;color:var(--ink-subtle);">No technical blockers detected in fetched sources.</div>`;
+
+      const anomaliesHtml = (b.billing_anomalies || []).map((a, i) => `
+        <div class="evidence-card">
+          <div class="evidence-head">
+            <span class="evidence-title">${esc(a.category.replace(/_/g, " "))}</span>
+            <div style="display:flex;gap:6px;align-items:center;">
+              <button class="cite-btn" onclick="toggleExcerpt('bill-ex-${i}')">${esc(a.evidence_ref)} ▾</button>
+              <span class="badge ${a.verified ? "badge-verified" : "badge-unverified"}">${a.verified ? "verified" : "unverified"}</span>
+            </div>
+          </div>
+          <div class="evidence-detail">${esc(a.summary)}</div>
+          <div class="excerpt-box" id="bill-ex-${i}">${esc(a.evidence_excerpt || "Billing/log reference not present in fetched payloads.")}</div>
+        </div>
+      `).join("") || `<div style="font-size:13px;color:var(--ink-subtle);">No billing or API anomalies flagged.</div>`;
+
+      const risksHtml = (b.commercial_risks || []).map((r, i) => `
+        <div class="evidence-card">
+          <div class="evidence-head">
+            <span class="evidence-title">${esc(r.summary)}</span>
+            <div style="display:flex;gap:6px;align-items:center;">
+              <button class="cite-btn" onclick="toggleExcerpt('risk-ex-${i}')">${esc(r.evidence_ref)} ▾</button>
+              <span class="badge ${r.verified ? "badge-verified" : "badge-unverified"}">${r.verified ? "verified" : "unverified"}</span>
+            </div>
+          </div>
+          <div class="excerpt-box" id="risk-ex-${i}">${esc(r.evidence_excerpt || "Reference not found in fetched payloads.")}</div>
+        </div>
+      `).join("") || `<div style="font-size:13px;color:var(--ink-subtle);">No commercial risks flagged.</div>`;
+
+      const actionsHtml = (b.recommended_actions || []).map((act, i) => `
+        <div class="action-card">
+          <div class="action-top">
+            <div>
+              <div style="font-weight:600;font-size:13.5px;color:var(--ink);">${esc(act.action_title)}</div>
+              <div style="font-size:12.5px;color:var(--ink-muted);margin-top:3px;">${esc(act.rationale)}</div>
+              <div style="font-family:var(--mono);font-size:11.5px;color:var(--ink-subtle);margin-top:4px;">
+                Owner: ${esc(act.owner)} · Due: ${esc(act.due_date)} · Call: ${esc(act.call_id)}
+              </div>
+            </div>
+            <button class="btn-emerald" onclick="syncActionToCrm(${i})">
+              Sync Follow-Up Task to CRM (Simulate 3× Webhook Retry)
+            </button>
+          </div>
+          <div id="sync-receipt-${i}"></div>
+        </div>
+      `).join("");
+
+      const slackPayload = state.slackTab === "markdown"
+        ? b.slack_markdown
+        : JSON.stringify(b.slack_block_kit, null, 2);
+
+      $("brief-output").innerHTML = `
+        <div class="timing-strip">${timingsHtml}</div>
+        ${degradedHtml}
+        <div class="exec-summary">${esc(b.executive_summary)}</div>
+
+        <div class="section-heading"><span>Technical Blockers (Click Citation Badge to Inspect Quote / Log)</span><span>${b.technical_blockers.length}</span></div>
+        ${blockersHtml}
+
+        <div class="section-heading"><span>Billing &amp; API Anomalies</span><span>${b.billing_anomalies.length}</span></div>
+        ${anomaliesHtml}
+
+        <div class="section-heading"><span>Commercial &amp; Renewal Risks</span><span>${b.commercial_risks.length}</span></div>
+        ${risksHtml}
+
+        <div class="section-heading"><span>Idempotent CRM Follow-Up Sync</span><span>UNIQUE(idempotency_key)</span></div>
+        ${actionsHtml}
+
+        <div class="section-heading">
+          <span>Slack Summary Export (#deal-room)</span>
+          <div style="display:flex;gap:8px;">
+            <button class="btn-secondary" onclick="switchSlackTab('markdown')">Markdown</button>
+            <button class="btn-secondary" onclick="switchSlackTab('blockkit')">Block-Kit JSON</button>
+            <button class="btn-secondary" id="copy-slack-btn" onclick="copySlackExport()">Copy Export</button>
+          </div>
+        </div>
+        <pre class="code-block" id="slack-export-code">${esc(slackPayload)}</pre>
+      `;
+    }
+
+    window.toggleExcerpt = function(id) {
+      const el = $(id);
+      if (el) el.classList.toggle("open");
+    };
+
+    window.switchSlackTab = function(tab) {
+      state.slackTab = tab;
+      if (!state.currentBrief) return;
+      $("slack-export-code").textContent = tab === "markdown"
+        ? state.currentBrief.slack_markdown
+        : JSON.stringify(state.currentBrief.slack_block_kit, null, 2);
+    };
+
+    window.copySlackExport = async function() {
+      if (!state.currentBrief) return;
+      const txt = state.slackTab === "markdown"
+        ? state.currentBrief.slack_markdown
+        : JSON.stringify(state.currentBrief.slack_block_kit, null, 2);
+      await navigator.clipboard.writeText(txt);
+      const btn = $("copy-slack-btn");
+      btn.textContent = "Copied";
+      setTimeout(() => { btn.textContent = "Copy Export"; }, 1400);
+    };
+
+    window.syncActionToCrm = async function(idx) {
+      const b = state.currentBrief;
+      if (!b || !b.recommended_actions[idx]) return;
+      const act = b.recommended_actions[idx];
+      const box = $(`sync-receipt-${idx}`);
+      box.innerHTML = `<div class="sync-receipt">Sending 3 concurrent/retried CRM writes...</div>`;
+
+      const res = await fetch("/api/sync-task", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          account_id: b.account_id,
+          call_id: act.call_id,
+          action_title: act.action_title,
+          owner: act.owner,
+          due_date: act.due_date,
+          rationale: act.rationale,
+          evidence_refs: act.evidence_ref ? [act.evidence_ref] : [],
+          simulate_retries: 3
+        })
+      });
+      const data = await res.json();
+      const attemptRows = (data.attempts || []).map((a) => `
+        <div class="attempt-row">
+          <span>Webhook Attempt #${a.attempt}</span>
+          <span>task_id=${esc(a.task_id)}</span>
+          <span style="font-weight:700;color:${a.status === "created" ? "var(--emerald)" : "var(--indigo)"};">${esc(a.status)}</span>
+        </div>
+      `).join("");
+
+      box.innerHTML = `
+        <div class="sync-receipt">
+          <div style="font-weight:700;color:var(--emerald);margin-bottom:6px;">
+            Idempotent Sync Complete · idempotency_key=${esc(data.idempotency_key)} · duplicates=${data.duplicate_rows_created}
+          </div>
+          ${attemptRows}
+        </div>
+      `;
+      await loadOpenTasks(b.account_id);
+    };
+
+    // Wire UI controls
+    document.querySelectorAll(".mode-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".mode-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.fetchMode = btn.dataset.mode;
+      });
+    });
+
+    $("account-select").addEventListener("change", async (e) => {
+      renderAccountMeta(e.target.value);
+      await loadOpenTasks(e.target.value);
+      await runBrief();
+    });
+
+    $("run-brief-btn").addEventListener("click", runBrief);
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        $("diagram-img").src = btn.dataset.diagram === "arch" ? "/architecture.svg" : "/sequence_diagram.svg";
+      });
+    });
+
+    loadHealth();
+    loadBenchmark();
+    loadAccounts();
+  </script>
+</body>
+</html>

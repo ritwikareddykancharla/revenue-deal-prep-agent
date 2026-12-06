@@ -1,0 +1,272 @@
+{
+  "type": "excalidraw",
+  "version": 2,
+  "source": "revenue-deal-prep-agent",
+  "elements": [
+    {
+      "id": "f450af1f-51f3-4f08-ab22-39d81fd5b2d7",
+      "type": "rectangle",
+      "x": 30,
+      "y": 170,
+      "width": 215,
+      "height": 145,
+      "strokeColor": "#4338ca",
+      "backgroundColor": "#eef2ff",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      },
+      "opacity": 100
+    },
+    {
+      "id": "9c935346-6508-4ae6-b3ea-2aa3d1ce5a85",
+      "type": "text",
+      "x": 42,
+      "y": 182,
+      "width": 191,
+      "height": 121,
+      "text": "Deal-Prep Workbench\nSelect account (25 enterprise)\nParallel vs Sequential toggle\nClickable [MM:SS] & INV cards\nSlack Block-Kit copy export\n3x retry CRM sync trigger",
+      "fontSize": 14,
+      "fontFamily": 1,
+      "strokeColor": "#0f172a"
+    },
+    {
+      "id": "2f155b64-6736-4e01-b76d-31e8cb08ac64",
+      "type": "rectangle",
+      "x": 295,
+      "y": 160,
+      "width": 245,
+      "height": 165,
+      "strokeColor": "#334155",
+      "backgroundColor": "#f8fafc",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      },
+      "opacity": 100
+    },
+    {
+      "id": "8adfafd0-95ab-4f42-843a-60c049565043",
+      "type": "text",
+      "x": 307,
+      "y": 172,
+      "width": 221,
+      "height": 141,
+      "text": "Parallel MCP Orchestrator\nasyncio.gather fan-out\nPer-connector timeout guard\nGraceful partial degradation\nRoutes /api/brief & /api/sync\nRate-limiter Lambda Layer v2",
+      "fontSize": 14,
+      "fontFamily": 1,
+      "strokeColor": "#0f172a"
+    },
+    {
+      "id": "a1d944f3-644a-42a0-8633-8e2f619668fa",
+      "type": "rectangle",
+      "x": 605,
+      "y": 90,
+      "width": 265,
+      "height": 105,
+      "strokeColor": "#047857",
+      "backgroundColor": "#ecfdf5",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      },
+      "opacity": 100
+    },
+    {
+      "id": "38be95c6-c49b-4fb2-802f-d2e31bb63407",
+      "type": "text",
+      "x": 617,
+      "y": 102,
+      "width": 241,
+      "height": 81,
+      "text": "crm_mcp (Salesforce-style)\nget_account_opportunity()\nlist_open_tasks()\nsync_crm_followup_task() [WRITE]",
+      "fontSize": 14,
+      "fontFamily": 1,
+      "strokeColor": "#0f172a"
+    },
+    {
+      "id": "36f15c75-9c5e-458c-b28d-ca0868518ced",
+      "type": "rectangle",
+      "x": 605,
+      "y": 215,
+      "width": 265,
+      "height": 95,
+      "strokeColor": "#1d4ed8",
+      "backgroundColor": "#eff6ff",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      },
+      "opacity": 100
+    },
+    {
+      "id": "8457f8cc-309e-40f4-b5f2-e1149a9f861a",
+      "type": "text",
+      "x": 617,
+      "y": 227,
+      "width": 241,
+      "height": 71,
+      "text": "transcripts_mcp (Gong-style)\nget_call_transcripts()\nTimestamped [MM:SS] turns\nRead-only discovery records",
+      "fontSize": 14,
+      "fontFamily": 1,
+      "strokeColor": "#0f172a"
+    },
+    {
+      "id": "759dabb1-7dd4-4229-80ad-194b846b9888",
+      "type": "rectangle",
+      "x": 605,
+      "y": 330,
+      "width": 265,
+      "height": 105,
+      "strokeColor": "#c2410c",
+      "backgroundColor": "#fff7ed",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      },
+      "opacity": 100
+    },
+    {
+      "id": "f96c307a-779b-424e-83a8-786259384025",
+      "type": "text",
+      "x": 617,
+      "y": 342,
+      "width": 241,
+      "height": 81,
+      "text": "billing_mcp (Stripe-style)\nget_billing_and_api_logs()\nINV-xxxx invoices & disputes\nLOG-xxxx 4xx/5xx & retries",
+      "fontSize": 14,
+      "fontFamily": 1,
+      "strokeColor": "#0f172a"
+    },
+    {
+      "id": "13523ed6-e668-457c-9d10-e9df7c100325",
+      "type": "rectangle",
+      "x": 935,
+      "y": 105,
+      "width": 195,
+      "height": 120,
+      "strokeColor": "#a16207",
+      "backgroundColor": "#fefce8",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      },
+      "opacity": 100
+    },
+    {
+      "id": "88275212-0a3e-4516-8ba9-219e2c9a39f9",
+      "type": "text",
+      "x": 947,
+      "y": 117,
+      "width": 171,
+      "height": 96,
+      "text": "Claude Haiku 4.5\nStrict Pydantic DealBrief\nCross-source synthesis\nRisk + Blockers + Actions\nTenacity retry backoff",
+      "fontSize": 14,
+      "fontFamily": 1,
+      "strokeColor": "#0f172a"
+    },
+    {
+      "id": "9d859b20-ac08-4452-a501-abac54499f5a",
+      "type": "rectangle",
+      "x": 935,
+      "y": 260,
+      "width": 195,
+      "height": 125,
+      "strokeColor": "#be185d",
+      "backgroundColor": "#fdf2f8",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      },
+      "opacity": 100
+    },
+    {
+      "id": "cb16ac4a-7662-455a-b440-b53abe489247",
+      "type": "text",
+      "x": 947,
+      "y": 272,
+      "width": 171,
+      "height": 101,
+      "text": "Citation Link Verifier\nChecks every [MM:SS] ref\nChecks INV-xxx & LOG-xxx\nAttaches verbatim excerpt\nFlags unverified refs",
+      "fontSize": 14,
+      "fontFamily": 1,
+      "strokeColor": "#0f172a"
+    },
+    {
+      "id": "345392f9-f935-4357-8b91-07724614a919",
+      "type": "rectangle",
+      "x": 1165,
+      "y": 105,
+      "width": 170,
+      "height": 120,
+      "strokeColor": "#4338ca",
+      "backgroundColor": "#eef2ff",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      },
+      "opacity": 100
+    },
+    {
+      "id": "dc4eda76-9825-42f4-97fb-1fba105ec350",
+      "type": "text",
+      "x": 1177,
+      "y": 117,
+      "width": 146,
+      "height": 96,
+      "text": "Slack + Deal Brief\n#deal-room Markdown\nSlack Block-Kit JSON\nVerified citation badges\nDegraded banner if any",
+      "fontSize": 14,
+      "fontFamily": 1,
+      "strokeColor": "#0f172a"
+    },
+    {
+      "id": "1240d3dd-1369-46bf-a4cd-2b900edc885d",
+      "type": "rectangle",
+      "x": 1165,
+      "y": 260,
+      "width": 170,
+      "height": 125,
+      "strokeColor": "#047857",
+      "backgroundColor": "#ecfdf5",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      },
+      "opacity": 100
+    },
+    {
+      "id": "f3475c9f-b815-4420-b028-8d4e235842d3",
+      "type": "text",
+      "x": 1177,
+      "y": 272,
+      "width": 146,
+      "height": 101,
+      "text": "CRM Write-Back DB\nPostgreSQL / SQLite DDL\nSHA-256 idempotency_key\nON CONFLICT DO NOTHING\n0 duplicates on retry",
+      "fontSize": 14,
+      "fontFamily": 1,
+      "strokeColor": "#0f172a"
+    }
+  ],
+  "appState": {
+    "viewBackgroundColor": "#FCFBF8",
+    "gridSize": 24
+  }
+}
